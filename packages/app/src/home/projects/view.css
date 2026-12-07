@@ -1,0 +1,103 @@
+[data-slot="home-project-nav-button"]:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Paint the project's ring above the hover actions without covering their hit targets. */
+[data-home-row] > [data-slot="home-project-nav-button"]:focus-visible {
+  outline: none;
+}
+
+[data-home-row]:has(> [data-slot="home-project-nav-button"]:focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  outline: 2px solid var(--v2-border-border-focus);
+  outline-offset: -2px;
+  pointer-events: none;
+}
+
+/* Home server/project rows keep the label underneath the hover actions.
+   The actions carry a tab-style background with a fade on the left, and the
+   label fades out where it slides underneath. Mirrors tab-nav.css. */
+[data-home-row] {
+  --home-row-surface: var(--v2-background-bg-base);
+  --home-row-background: color-mix(
+    in srgb,
+    var(--home-row-surface) var(--home-row-opacity, 100%),
+    var(--v2-background-bg-base)
+  );
+  background: var(--home-row-background);
+}
+
+[data-home-row]:is(:hover, :focus-within, :has([data-menu="true"])) {
+  --home-row-surface: var(--v2-background-bg-layer-01);
+}
+
+[data-home-row][data-selected] {
+  --home-row-surface: var(--v2-background-bg-layer-03);
+}
+
+[data-home-row][data-dimmed="true"] {
+  --home-row-opacity: 60%;
+}
+
+/* Keep the background outside the button's disabled-content opacity. */
+[data-home-row] > button {
+  background: transparent;
+}
+
+[data-home-row] [data-slot="home-row-actions"] {
+  background: linear-gradient(to right, transparent, var(--home-row-background) 8px);
+}
+
+[data-home-row]:dir(rtl) [data-slot="home-row-actions"] {
+  background: linear-gradient(to left, transparent, var(--home-row-background) 8px);
+}
+
+[data-home-row]:is(:hover, :focus-within, :has([data-menu="true"])) [data-slot="home-row-label"] {
+  -webkit-mask-image: linear-gradient(to right, black 0, black calc(100% - 44px), transparent calc(100% - 36px));
+  mask-image: linear-gradient(to right, black 0, black calc(100% - 44px), transparent calc(100% - 36px));
+}
+
+[data-home-row]:is(:hover, :focus-within, :has([data-menu="true"])):dir(rtl) [data-slot="home-row-label"] {
+  -webkit-mask-image: linear-gradient(to left, black 0, black calc(100% - 44px), transparent calc(100% - 36px));
+  mask-image: linear-gradient(to left, black 0, black calc(100% - 44px), transparent calc(100% - 36px));
+}
+
+@media (hover: none) {
+  [data-home-row] [data-slot="home-row-label"] {
+    -webkit-mask-image: linear-gradient(to right, black 0, black calc(100% - 44px), transparent calc(100% - 36px));
+    mask-image: linear-gradient(to right, black 0, black calc(100% - 44px), transparent calc(100% - 36px));
+  }
+
+  [data-home-row]:dir(rtl) [data-slot="home-row-label"] {
+    -webkit-mask-image: linear-gradient(to left, black 0, black calc(100% - 44px), transparent calc(100% - 36px));
+    mask-image: linear-gradient(to left, black 0, black calc(100% - 44px), transparent calc(100% - 36px));
+  }
+}
+
+/* Keep the home sessions/projects surface in the selected CloudCode neon theme. */
+[data-theme="oc-2"][data-color-scheme="dark"] [data-slot="home-panel"] {
+  border: 1px solid rgb(73 105 143 / 38%);
+  background-color: #080d15;
+  background-image:
+    radial-gradient(ellipse at 0% 0%, rgb(31 92 157 / 12%), transparent 36%),
+    radial-gradient(ellipse at 100% 100%, rgb(23 75 139 / 11%), transparent 34%),
+    linear-gradient(135deg, #080d15 0%, #0b111b 52%, #080d15 100%);
+  box-shadow: inset 0 1px 0 rgb(198 224 255 / 4%), 0 0 30px rgb(13 91 180 / 8%);
+}
+
+[data-theme="oc-2"][data-color-scheme="dark"] [data-slot="home-panel"] [data-home-row] {
+  --home-row-surface: #101a29;
+}
+
+[data-theme="oc-2"][data-color-scheme="dark"] [data-slot="home-panel"]
+  [data-home-row]:is(:hover, :focus-within, :has([data-menu="true"])) {
+  --home-row-surface: #192b40;
+}
+
+[data-theme="oc-2"][data-color-scheme="dark"] [data-slot="home-panel"] [data-home-row][data-selected] {
+  --home-row-surface: #183653;
+}
